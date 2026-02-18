@@ -1,0 +1,98 @@
+# SafePing — Solana dApp Store Publishing Config
+# Generated per: https://docs.solanamobile.com/dapp-publishing/prepare
+# CLI: npx @solana-mobile/dapp-store-cli@latest
+#
+# Steps:
+#   1. npx dapp-store create publisher -k keypair.json -u https://api.mainnet-beta.solana.com
+#   2. npx dapp-store create app       -k keypair.json -u https://api.mainnet-beta.solana.com
+#   3. npx dapp-store create release   -k keypair.json -u https://api.mainnet-beta.solana.com
+#   4. npx dapp-store publish submit   -k keypair.json -u https://api.mainnet-beta.solana.com \
+#        --requestor-is-authorized --complies-with-solana-dapp-store-policies
+
+publisher:
+  # Filled in automatically by the CLI after `dapp-store create publisher`
+  address: ""
+  name: "SafePing Labs"
+  website: "https://safeping.app"
+  contact: "contact@safeping.app"
+
+app:
+  # Filled in automatically by the CLI after `dapp-store create app`
+  address: ""
+  # The Android package name from app.json
+  android_package: "com.safeping"
+
+release:
+  # Filled in automatically by the CLI after `dapp-store create release`
+  address: ""
+
+  # Matches the versionName in your production build
+  version: "1.0.0"
+
+  # Path to the signed production APK produced by EAS
+  # Build command: npx eas build --profile dapp-store --platform android
+  apk_path: "../build/safeping-dapp-store.apk"
+
+  catalog:
+    en-US:
+      name: "SafePing"
+      tagline: "Private safety check-ins, proven on Solana"
+      description: |
+        SafePing is a mobile-native safety beacon app for families and friends.
+        Send one-tap "I'm safe" pings to your circle — each ping is cryptographically
+        signed on the Solana blockchain via Mobile Wallet Adapter, creating an
+        immutable, verifiable proof-of-safety record.
+
+        KEY FEATURES:
+        • One-tap daily safety ping, signed on-chain via MWA
+        • Swipe-left emergency "NOT SAFE" alert with GPS coordinates
+        • Safety Circle: add contacts by Solana wallet address
+        • Streak tracking: build a consecutive ping streak
+        • On-chain verification: every ping links to a Solana Explorer TX
+        • $SKR balance display — earn SKR for daily ping streaks (coming soon)
+        • Private by design: no account, no email, wallet is your identity
+
+        TECHNICAL:
+        • Built with React Native + Expo (Solana Mobile recommended stack)
+        • Mobile Wallet Adapter (MWA) for wallet connect & transaction signing
+        • Solana Memo Program for immutable on-chain ping records
+        • Supports Phantom, Solflare, Backpack, and any MWA-compatible wallet
+
+      short_description: "Daily safety pings, signed on Solana. Prove you're safe to your family."
+
+      new_in_version: |
+        • Initial release for the MONOLITH hackathon
+        • MWA wallet connect (Phantom, Solflare, Backpack)
+        • On-chain ping signing via Solana Memo Program
+        • Emergency NOT SAFE alert with GPS location
+        • Safety circle contact management
+
+      saga_features: ""
+
+  media:
+    # 512×512px — required
+    icon: "assets/icon-512.png"
+
+    # 1200×600px — required
+    banner_image: "assets/banner-1200x600.png"
+
+    # 1200×1200px — required for Editor's Choice carousel
+    feature_image: "assets/feature-1200x1200.png"
+
+    # Minimum 4 screenshots at 1080×1920px
+    screenshots:
+      - uri: "assets/screenshots/01-home-ping.png"
+        label: "Home — One-tap daily ping"
+      - uri: "assets/screenshots/02-wallet-connect.png"
+        label: "Wallet — MWA connection flow"
+      - uri: "assets/screenshots/03-ping-history.png"
+        label: "History — On-chain verified pings"
+      - uri: "assets/screenshots/04-contacts.png"
+        label: "Circle — Safety contact management"
+      - uri: "assets/screenshots/05-settings.png"
+        label: "Settings — SKR balance & config"
+
+  # Legal — required for submission
+  license_url: "https://safeping.app/license"
+  copyright_url: "https://safeping.app/copyright"
+  privacy_policy_url: "https://safeping.app/privacy"
